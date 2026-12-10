@@ -1,954 +1,823 @@
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>Ogera CRM</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ogera CRM — Sales CRM for businesses in Malappuram and Calicut</title>
+<meta name="description" content="Ogera CRM gives owners, sales managers and sales executives in Malappuram and Calicut one place for enquiries, follow-ups, WhatsApp conversations and quotations.">
+<meta name="theme-color" content="#0A2B21">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap">
 
 <style>
-/*
-  White-dominant, left-aligned, one deliberate dark section (WhatsApp).
-  No gradient hero, no ALL-CAPS labels, no card grids, no fake stats.
-  Hero shows a real contacts table mockup — immediately recognizable.
-*/
 :root {
-  --white:  #FFFFFF;
-  --page:   #F4F7F5;
-  --brand:  #0E4D3A;
-  --accent: #157A50;
-  --soft:   #EBF3EE;
-  --text-h: #0A1F14;
-  --text-b: #2A3830;
-  --text-s: #5B7A6E;
-  --text-m: #90ADA4;
-  --border: #DDE8E3;
-  --hf: 'Sora', system-ui, sans-serif;
-  --bf: 'DM Sans', system-ui, sans-serif;
-  --mf: 'Noto Sans Malayalam', 'DM Sans', system-ui, sans-serif;
-  --r: 6px;
+  --ink:      #0A2B21;   /* pepper: dark ground */
+  --ink-2:    #071E17;   /* footer */
+  --green:    #0E4D3A;   /* Ogera brand */
+  --leaf:     #1B7F55;   /* ticks and links on light */
+  --gold:     #C9972B;   /* kasavu: rules and the call-to-action on dark */
+  --paper:    #FFFFFF;
+  --mist:     #EDF3EF;
+  --line:     #D9E4DD;
+  --text:     #10241C;
+  --muted:    #52695E;
+  --faint:    #86A094;
+  --alert:    #C0341D;
+  --alert-bg: #FBEAE6;
+  --amber:    #7A4F00;
+  --amber-bg: #FFF1CC;
+  --ok:       #0C6B41;
+  --ok-bg:    #DDF2E6;
+  --blue:     #1458B8;
+  --blue-bg:  #E6F0FC;
+
+  --df: 'Anek Malayalam', 'Noto Sans Malayalam', system-ui, sans-serif;
+  --bf: 'Figtree', 'Noto Sans Malayalam', system-ui, sans-serif;
+
+  --wrap: 1140px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section: clamp(60px, 8vw, 108px);
   color-scheme: light;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px);
-  z-index: 101;
-  background: var(--white);
-}
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-.ml { font-family: var(--mf); line-height: 1.6; }
-
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--bf);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.65;
-  color: var(--text-b);
-  background: var(--white);
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
+a { color: inherit; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
 .wrap {
-  max-width: 1080px;
+  max-width: var(--wrap);
   margin: 0 auto;
-  padding-left: max(24px, env(safe-area-inset-left, 0px));
-  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 200;
+  background: var(--gold); color: var(--ink); font-weight: 600;
+  padding: 10px 16px; border-radius: 6px; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* The kasavu border: thin, thick, thin */
+.kasavu {
+  height: 10px;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 4px / 100% 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 9px / 100% 1px no-repeat;
 }
 
-/* ── NAV ── */
-nav {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 100;
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
+/* ───────── Buttons ───────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 24px;
+  font-family: var(--bf); font-size: 16px; font-weight: 600; line-height: 1.2;
+  text-decoration: none; text-align: center;
+  border-radius: 6px; border: 1.5px solid transparent;
+  transition: background .15s, border-color .15s, color .15s;
 }
-.nav-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-block: 15px;
+.btn-gold  { background: var(--gold); color: var(--ink); }
+.btn-gold:hover { background: #D9A83A; }
+.btn-line  { border-color: rgba(255,255,255,.4); color: #fff; }
+.btn-line:hover { border-color: #fff; }
+.btn-sm { min-height: 42px; padding: 0 18px; font-size: 15px; }
+
+/* ───────── Nav ───────── */
+.site-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--ink); color: #fff;
+  padding-top: env(safe-area-inset-top, 0px);
 }
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  text-decoration: none;
+.nav-row { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 6px; background: var(--gold); color: var(--ink);
+  display: grid; place-items: center; font-family: var(--df); font-weight: 800; font-size: 14px;
 }
-.nav-mark {
-  width: 32px; height: 32px;
-  border-radius: var(--r);
-  background: var(--brand);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--hf); font-size: 13px; font-weight: 800;
-  color: #fff; flex-shrink: 0;
-}
-.nav-name {
-  font-family: var(--hf); font-size: 16px; font-weight: 700; color: var(--text-h);
-}
-.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.brand-name { font-family: var(--df); font-weight: 700; font-size: 18px; color: #fff; }
+.nav-links { display: flex; gap: 2px; }
 .nav-links a {
-  font-size: 14px; font-weight: 500; color: var(--text-s);
-  text-decoration: none; transition: color .15s;
+  display: block; padding: 10px 14px; border-radius: 6px;
+  font-size: 15px; font-weight: 500; color: rgba(255,255,255,.78); text-decoration: none;
 }
-.nav-links a:hover { color: var(--accent); }
-.nav-cta {
-  display: inline-block; background: var(--accent); color: #fff;
-  font-family: var(--bf); font-size: 14px; font-weight: 600;
-  padding: 9px 20px; border-radius: var(--r); text-decoration: none;
-  transition: background .15s;
-}
-.nav-cta:hover { background: var(--brand); }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-end { display: flex; align-items: center; gap: 10px; }
 .nav-toggle {
-  display: none; background: none; border: none; cursor: pointer;
-  padding: 4px; color: var(--text-b);
+  display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
+  background: none; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 6px; cursor: pointer;
 }
 
-/* Mobile nav */
 .mobile-nav { display: none; position: fixed; inset: 0; z-index: 99; }
 .mobile-nav.open { display: block; }
-.mnav-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+.mnav-backdrop { position: absolute; inset: 0; background: rgba(4,16,11,.6); }
 .mnav-panel {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 240px;
-  background: var(--white); border-left: 1px solid var(--border);
-  padding: 76px 20px 24px;
-  display: flex; flex-direction: column; gap: 2px;
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(320px, 88vw);
+  background: var(--ink); color: #fff;
+  padding: calc(84px + env(safe-area-inset-top, 0px)) 20px 28px;
+  display: flex; flex-direction: column; gap: 2px; overflow-y: auto;
+  border-left: 1px solid rgba(255,255,255,.12);
 }
-.mnav-link {
-  display: block; padding: 11px 14px; border-radius: var(--r);
-  font-size: 15px; font-weight: 500; color: var(--text-b);
-  text-decoration: none; transition: background .12s;
+.mnav-panel a.mlink {
+  display: block; padding: 14px 12px; font-size: 17px; font-weight: 500;
+  color: #fff; text-decoration: none; border-radius: 6px;
 }
-.mnav-link:hover { background: var(--page); }
-.mnav-cta {
-  margin-top: 14px; display: block; background: var(--accent); color: #fff;
-  font-weight: 600; font-size: 14px; padding: 12px 20px;
-  border-radius: var(--r); text-decoration: none; text-align: center;
-}
+.mnav-panel a.mlink:hover { background: rgba(255,255,255,.08); }
+.mnav-rule { height: 1px; background: rgba(255,255,255,.14); margin: 14px 0; }
+.mnav-panel a.mlink.small { font-size: 15px; color: rgba(255,255,255,.7); padding-block: 11px; }
+.mnav-panel .btn { margin-top: 16px; }
 
-/* ── HERO ── */
-.hero { background: var(--white); padding-block: 80px 72px; }
-.hero-inner {
-  display: grid; grid-template-columns: 52% 1fr;
-  gap: 56px; align-items: center;
-}
-.hero-chip {
-  display: inline-block; font-size: 12px; font-weight: 600;
-  color: var(--accent); background: var(--soft);
-  padding: 4px 12px; border-radius: 999px; margin-bottom: 20px;
+/* ───────── Hero ───────── */
+.hero { background: var(--ink); color: #fff; padding-block: clamp(44px, 7vw, 88px) clamp(56px, 8vw, 104px); }
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(36px, 5vw, 72px); align-items: center;
 }
 .hero h1 {
-  font-family: var(--hf); font-size: clamp(28px, 4vw, 46px); font-weight: 800;
-  color: var(--text-h); line-height: 1.1; text-wrap: balance;
-  margin-bottom: 20px; letter-spacing: -.02em;
+  font-family: var(--df); font-weight: 700;
+  font-size: clamp(26px, 2.75vw, 38px); line-height: 1.4;
+  overflow-wrap: break-word; margin-bottom: 22px;
 }
-.hero-sub {
-  font-size: 16px; color: var(--text-s); line-height: 1.7;
-  max-width: 480px; margin-bottom: 36px;
-}
-.hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.btn-primary {
-  display: inline-block; background: var(--accent); color: #fff;
-  font-family: var(--bf); font-size: 14px; font-weight: 600;
-  padding: 12px 24px; border-radius: var(--r); text-decoration: none;
-  transition: background .15s;
-}
-.btn-primary:hover { background: var(--brand); }
-.btn-text {
-  font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none;
-  border-bottom: 1.5px solid transparent; transition: border-color .15s;
-}
-.btn-text:hover { border-color: var(--accent); }
-
-/* hero app mockup */
-.app-shell {
-  background: var(--white); border: 1px solid var(--border);
-  border-radius: 10px; overflow: hidden;
-  box-shadow: 0 4px 32px rgba(10,31,20,.09);
-}
-.app-topbar {
-  background: var(--page); border-bottom: 1px solid var(--border);
-  padding: 10px 16px; display: flex; align-items: center;
-  justify-content: space-between; gap: 12px;
-}
-.app-topbar-title { font-family: var(--hf); font-size: 12px; font-weight: 700; color: var(--text-h); }
-.app-search {
-  font-size: 11px; color: var(--text-m); background: var(--white);
-  border: 1px solid var(--border); border-radius: 4px; padding: 4px 10px; min-width: 110px;
-}
-.app-add {
-  font-size: 11px; font-weight: 600; color: var(--accent);
-  background: var(--soft); padding: 4px 10px; border-radius: 4px; white-space: nowrap;
-}
-.app-table { width: 100%; border-collapse: collapse; }
-.app-table th {
-  font-size: 10px; font-weight: 600; color: var(--text-m);
-  text-align: left; padding: 7px 14px; border-bottom: 1px solid var(--border);
-  background: var(--page); letter-spacing: .03em;
-}
-.app-table td {
-  font-size: 12px; padding: 9px 14px; border-bottom: 1px solid var(--border);
-  color: var(--text-b); vertical-align: middle;
-}
-.app-table tr:last-child td { border-bottom: none; }
-.app-table tr:hover td { background: var(--page); }
-.app-name { font-weight: 600; color: var(--text-h); font-size: 12px; }
-.app-phone { font-size: 11px; color: var(--text-m); margin-top: 1px; font-variant-numeric: tabular-nums; }
-.status-pill {
-  display: inline-block; font-size: 10px; font-weight: 600;
-  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
-}
-.s-new { background: #E8F4FD; color: #1565D8; }
-.s-int { background: #EAF8EF; color: #0E7A4F; }
-.s-neg { background: #FFF6E0; color: #966100; }
-.s-won { background: #EAF8EF; color: #0A5533; }
-.s-cold { background: var(--page); color: var(--text-m); }
-.s-fu  { background: #FEF0E8; color: #B44E00; }
-.fw-alert { font-size: 11px; color: #B44E00; font-weight: 600; }
-.fw-ok    { font-size: 11px; color: var(--text-m); }
-
-/* ── PAIN ── */
-.pain-section { background: var(--page); padding-block: 72px; }
-.pain-heading {
-  font-family: var(--hf); font-size: clamp(20px, 2.8vw, 28px); font-weight: 700;
-  color: var(--text-h); text-wrap: balance; margin-bottom: 44px;
-}
-.pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-.pain-label { font-size: 11px; font-weight: 600; color: var(--text-m); margin-bottom: 8px; letter-spacing: .04em; }
-.pain-item h3 {
-  font-family: var(--hf); font-size: 17px; font-weight: 700; color: var(--text-h);
-  margin-bottom: 10px; line-height: 1.3; text-wrap: balance;
-}
-.pain-item p { font-size: 14px; color: var(--text-s); line-height: 1.7; }
-
-/* ── PRODUCT SHOWCASE ── */
-.product-section { background: var(--white); padding-block: 80px; }
-.section-eyebrow { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 10px; display: block; }
-.section-h2 {
-  font-family: var(--hf); font-size: clamp(22px, 3vw, 32px); font-weight: 700;
-  color: var(--text-h); text-wrap: balance; line-height: 1.2;
-  margin-bottom: 14px; letter-spacing: -.01em;
-}
-.section-sub {
-  font-size: 15px; color: var(--text-s); line-height: 1.7;
-  max-width: 560px; margin-bottom: 44px;
-}
-.product-frame {
-  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
-  box-shadow: 0 8px 40px rgba(10,31,20,.08);
-}
-.product-topbar {
-  background: var(--brand); padding: 10px 20px;
-  display: flex; align-items: center; gap: 14px;
-}
-.product-topbar-logo { display: flex; align-items: center; gap: 8px; }
-.product-topbar-mark {
-  width: 26px; height: 26px; border-radius: 5px;
-  background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center;
-  font-family: var(--hf); font-size: 11px; font-weight: 800; color: #fff;
-}
-.product-topbar-name { font-family: var(--hf); font-size: 13px; font-weight: 700; color: rgba(255,255,255,.9); }
-.product-nav { display: flex; gap: 4px; margin-left: auto; }
-.product-nav-item { font-size: 11px; font-weight: 500; color: rgba(255,255,255,.55); padding: 4px 10px; border-radius: 4px; }
-.product-nav-item.active { background: rgba(255,255,255,.15); color: #fff; }
-.product-body { display: flex; background: var(--white); }
-.product-sidebar {
-  width: 46px; background: var(--page); border-right: 1px solid var(--border);
-  padding: 12px 0; display: flex; flex-direction: column; align-items: center;
-  gap: 8px; flex-shrink: 0;
-}
-.ps-icon {
-  width: 30px; height: 30px; border-radius: 5px;
-  display: flex; align-items: center; justify-content: center; color: var(--text-m);
-}
-.ps-icon.active { background: var(--soft); color: var(--accent); }
-.product-main { flex: 1; min-width: 0; padding: 16px; }
-.product-main-header {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 14px; gap: 10px;
-}
-.product-main-title { font-family: var(--hf); font-size: 13px; font-weight: 700; color: var(--text-h); }
-.product-main-actions { display: flex; gap: 6px; }
-.prod-btn {
-  font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 4px;
-  color: var(--text-s); background: var(--page); border: 1px solid var(--border);
-}
-.prod-btn-primary {
-  font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 4px;
-  color: #fff; background: var(--accent);
-}
-.product-table { width: 100%; border-collapse: collapse; }
-.product-table th {
-  font-size: 9.5px; font-weight: 600; color: var(--text-m); text-align: left;
-  padding: 5px 10px; background: var(--page); border-bottom: 1px solid var(--border);
-  letter-spacing: .03em; white-space: nowrap;
-}
-.product-table td {
-  font-size: 11px; padding: 8px 10px; border-bottom: 1px solid var(--border);
-  color: var(--text-b); vertical-align: middle;
-}
-.product-table tr:last-child td { border-bottom: none; }
-.product-table tr:hover td { background: var(--page); }
-.pt-name { font-weight: 600; color: var(--text-h); font-size: 11px; }
-.pt-sub  { font-size: 9.5px; color: var(--text-m); margin-top: 1px; }
-.pt-fw   { font-size: 10px; color: #B44E00; font-weight: 600; }
-.pt-ok   { font-size: 10px; color: var(--text-m); }
-
-/* ── WHATSAPP ── */
-.wa-section { background: var(--page); padding-block: 80px; }
-.wa-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-.wa-eyebrow { color: var(--accent); }
-.wa-h2 {
-  font-family: var(--hf); font-size: clamp(22px, 3vw, 32px); font-weight: 700;
-  color: var(--text-h); text-wrap: balance; line-height: 1.2;
-  margin-bottom: 16px; letter-spacing: -.01em;
-}
-.wa-sub {
-  font-size: 15px; color: var(--text-s); line-height: 1.75;
-  margin-bottom: 32px; max-width: 480px;
-}
-.wa-points { display: flex; flex-direction: column; gap: 14px; }
-.wa-point {
-  display: flex; align-items: flex-start; gap: 12px;
-  font-size: 14px; color: var(--text-b); line-height: 1.55;
-}
-.wa-check {
-  width: 18px; height: 18px; border-radius: 50%;
-  background: var(--soft); display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; margin-top: 2px;
-}
-.wa-phone {
-  background: #101F14; border-radius: 14px; padding: 14px;
-  box-shadow: 0 8px 40px rgba(10,31,20,.13);
-}
-.wa-phone-topbar {
-  display: flex; align-items: center; gap: 10px;
-  padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 14px;
-}
-.wa-avatar {
-  width: 34px; height: 34px; border-radius: 50%;
-  background: linear-gradient(135deg, #25D366, #128C7E);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--hf); font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0;
-}
-.wa-contact-name { font-size: 13px; font-weight: 600; color: #fff; }
-.wa-status { font-size: 10px; color: #25D366; margin-top: 1px; }
-.wa-msgs { display: flex; flex-direction: column; gap: 8px; }
-.wa-msg {
-  padding: 9px 13px; border-radius: 10px 10px 10px 2px;
-  font-size: 12.5px; line-height: 1.5; max-width: 86%;
-}
-.wa-msg.in  { background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); }
-.wa-msg.out {
-  background: #157A50; color: #fff;
-  border-radius: 10px 10px 2px 10px; margin-left: auto;
-}
-.wa-time { font-size: 9.5px; color: rgba(255,255,255,.35); margin-top: 3px; text-align: right; }
-.wa-auto-tag {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 9.5px; font-weight: 600; color: #25D366;
-  background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.25);
-  padding: 3px 9px; border-radius: 999px; margin-top: 10px;
+.nb { white-space: nowrap; }
+.hero-sub { font-size: clamp(17px, 1.5vw, 19px); color: rgba(255,255,255,.8); max-width: 34em; margin-bottom: 32px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-note {
+  margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.16);
+  font-size: 15px; color: rgba(255,255,255,.7); max-width: 34em;
 }
 
-/* ── FEATURES ── */
-.features-section { background: var(--page); padding-block: 80px; }
-.feature-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-.feature-pair + .feature-pair { margin-top: 72px; }
-.feat-copy h3 {
-  font-family: var(--hf); font-size: clamp(20px, 2.5vw, 28px); font-weight: 700;
-  color: var(--text-h); text-wrap: balance; line-height: 1.25;
-  margin-bottom: 14px; letter-spacing: -.01em;
+/* team board (hero visual) */
+.board { background: var(--paper); color: var(--text); border-radius: 12px; overflow: hidden; }
+.board-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
 }
-.feat-copy p { font-size: 15px; color: var(--text-s); line-height: 1.75; margin-bottom: 24px; }
-.feat-list { display: flex; flex-direction: column; gap: 10px; }
-.feat-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-b); }
-.feat-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 7px; }
-.feat-visual {
-  background: var(--white); border: 1px solid var(--border);
-  border-radius: 10px; overflow: hidden;
-  box-shadow: 0 4px 24px rgba(10,31,20,.07);
+.board-head strong { font-family: var(--df); font-size: 16px; font-weight: 700; }
+.sample { font-size: 12px; color: var(--faint); }
+.team li {
+  display: grid; grid-template-columns: 36px 1fr auto; gap: 14px; align-items: center;
+  padding: 12px 20px; border-bottom: 1px solid var(--line);
 }
-.feat-visual-topbar {
-  background: var(--page); border-bottom: 1px solid var(--border);
-  padding: 8px 14px; font-family: var(--hf); font-size: 11px; font-weight: 700; color: var(--text-s);
+.av {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--mist); color: var(--green);
+  display: grid; place-items: center; font-size: 12px; font-weight: 700;
 }
-.feat-visual-body { padding: 14px; }
+.av.none { background: var(--amber-bg); color: var(--amber); }
+.team b, .attn b { font-weight: 600; font-size: 15px; display: block; line-height: 1.3; }
+.team small, .attn small { font-size: 13px; color: var(--muted); display: block; line-height: 1.4; }
+.tag { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.tag-alert { background: var(--alert-bg); color: var(--alert); }
+.tag-ok    { background: var(--ok-bg); color: var(--ok); }
+.tag-wait  { background: var(--amber-bg); color: var(--amber); }
+.tag-mute  { background: var(--mist); color: var(--muted); }
+.board-sub { padding: 14px 20px 6px; font-size: 13.5px; font-weight: 600; color: var(--muted); background: var(--mist); }
+.attn li {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+  padding: 12px 20px; border-top: 1px solid var(--line);
+}
+.attn .r { text-align: right; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.attn .r em { display: block; font-style: normal; font-weight: 600; color: var(--alert); }
 
-/* follow-up rows */
-.fu-row {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 8px 0; border-bottom: 1px solid var(--border);
-}
-.fu-row:last-child { border-bottom: none; }
-.fu-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
-.fu-name { font-size: 11.5px; font-weight: 600; color: var(--text-h); }
-.fu-note { font-size: 10.5px; color: var(--text-s); margin-top: 1px; }
-.fu-time { font-size: 10px; font-weight: 600; margin-left: auto; white-space: nowrap; padding-top: 2px; }
+/* the one orchestrated moment: board rows settle in once */
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.team li, .attn li { animation: settle .5s ease-out both; animation-delay: calc(var(--i, 0) * 110ms + 150ms); }
 
-/* quotation rows */
-.quot-row {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 7px 0; border-bottom: 1px solid var(--border);
-  font-size: 11.5px;
+/* ───────── Section basics ───────── */
+.section { padding-block: var(--section); }
+.section.tint { background: var(--mist); }
+.h2 {
+  font-family: var(--df); font-weight: 700; color: var(--text);
+  font-size: clamp(26px, 3.1vw, 40px); line-height: 1.28; text-wrap: balance;
+  max-width: 22em; margin-bottom: 14px;
 }
-.quot-row:last-child { border-bottom: none; }
-.quot-name { font-weight: 600; color: var(--text-h); }
-.quot-sub  { font-size: 10px; color: var(--text-m); margin-top: 1px; }
-.quot-amt  { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text-h); font-size: 12px; }
+.lede { color: var(--muted); font-size: clamp(16.5px, 1.4vw, 18px); max-width: 38em; }
+.sec-head { margin-bottom: clamp(32px, 4.5vw, 52px); }
 
-/* ── CTA ── */
-.cta-section { background: var(--white); padding-block: 100px; }
-.cta-box { max-width: 580px; }
-.cta-box h2 {
-  font-family: var(--hf); font-size: clamp(24px, 3.5vw, 36px); font-weight: 800;
-  color: var(--text-h); text-wrap: balance; line-height: 1.15;
-  letter-spacing: -.02em; margin-bottom: 16px;
+/* ───────── Roles ───────── */
+.tablist {
+  display: none; margin-bottom: 36px; padding: 4px; gap: 4px; max-width: 560px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--paper);
 }
-.cta-box p { font-size: 16px; color: var(--text-s); line-height: 1.7; margin-bottom: 32px; }
-.cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-.cta-note { margin-top: 18px; font-size: 13px; color: var(--text-m); }
+.js .tablist { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tab {
+  font: inherit; font-size: 15.5px; font-weight: 600; color: var(--muted);
+  background: none; border: 0; border-radius: 7px; cursor: pointer;
+  min-height: 46px; padding: 8px 10px; line-height: 1.25;
+}
+.tab:hover { color: var(--text); background: var(--mist); }
+.tab[aria-selected="true"] { background: var(--green); color: #fff; }
 
-/* ── FOOTER ── */
-footer { background: #060E09; padding-block: 48px 32px; }
-.footer-inner {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  flex-wrap: wrap; gap: 32px;
+.role { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.role[hidden] { display: none; }
+.role + .role { margin-top: 64px; }
+.js .role + .role { margin-top: 0; }
+.role h3 {
+  font-family: var(--df); font-weight: 700; font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.3; margin-bottom: 14px; text-wrap: balance;
 }
-.footer-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-.footer-mark {
-  width: 28px; height: 28px; border-radius: 5px;
-  background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center;
-  font-family: var(--hf); font-size: 11px; font-weight: 800; color: #fff;
+.role-copy > p { color: var(--muted); margin-bottom: 24px; max-width: 34em; }
+.ticks { display: flex; flex-direction: column; gap: 13px; }
+.ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; font-size: 16.5px; line-height: 1.5; }
+.ticks li::before {
+  content: ""; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%;
+  background: var(--ok-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230C6B41' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat;
 }
-.footer-name { font-family: var(--hf); font-size: 15px; font-weight: 700; color: rgba(255,255,255,.85); }
-.footer-tagline { font-size: 13px; color: rgba(255,255,255,.4); line-height: 1.6; max-width: 220px; }
-.footer-cols { display: flex; gap: 44px; }
-.footer-col h5 { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.35); margin-bottom: 12px; letter-spacing: .04em; }
-.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.footer-col a { font-size: 13px; color: rgba(255,255,255,.55); text-decoration: none; }
-.footer-col a:hover { color: rgba(255,255,255,.88); }
-.footer-bottom {
-  margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.07);
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 8px;
-}
-.footer-copy { font-size: 12px; color: rgba(255,255,255,.3); }
 
-
-/* ── RESPONSIVE ── */
-@media (max-width: 860px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 44px; }
-  .wa-inner   { grid-template-columns: 1fr; gap: 44px; }
-  .feature-pair { grid-template-columns: 1fr; gap: 36px; }
-  .feature-pair.flip .feat-visual { order: -1; }
-  .pain-grid  { grid-template-columns: 1fr; gap: 32px; }
-  .footer-inner { flex-direction: column; gap: 28px; }
-  .footer-cols  { flex-wrap: wrap; gap: 28px; }
+/* generic panel used for mockups */
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.panel-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 14px 18px; border-bottom: 1px solid var(--line);
+  font-family: var(--df); font-weight: 700; font-size: 15.5px;
 }
-@media (max-width: 640px) {
-  .nav-links  { display: none; }
-  .nav-toggle { display: flex; }
-  .product-sidebar { display: none; }
-  .product-nav { display: none; }
+.panel-top .sample { font-family: var(--bf); font-weight: 400; }
+.prow {
+  display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
+  padding: 14px 18px; border-bottom: 1px solid var(--line);
+}
+.prow:last-child { border-bottom: 0; }
+.prow b { display: block; font-weight: 600; font-size: 15px; line-height: 1.35; }
+.prow small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.prow .when { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; text-align: right; }
+.prow .when.late { color: var(--alert); }
+.mini {
+  font-size: 12.5px; font-weight: 600; padding: 6px 12px; min-height: 30px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--text);
+}
+.stat-head, .stat {
+  display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 8px; align-items: center;
+  padding: 12px 18px; font-size: 14px;
+}
+.stat-head { background: var(--mist); font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.stat { border-top: 1px solid var(--line); }
+.stat b { font-weight: 600; }
+.stat span { font-variant-numeric: tabular-nums; }
+.stat-head span:not(:first-child), .stat span { text-align: right; }
+
+/* ───────── WhatsApp ───────── */
+.wa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 88px); align-items: center; }
+.wa .ticks { margin-top: 26px; }
+.phone {
+  background: var(--ink); border-radius: 28px; padding: 12px; width: 100%; max-width: 400px; margin-inline: auto 0;
+}
+.phone-screen { background: #0D2A20; border-radius: 18px; overflow: hidden; }
+.phone-top { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #123629; }
+.phone-av {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: var(--ink);
+  display: grid; place-items: center; font-family: var(--df); font-weight: 800; font-size: 13px;
+}
+.phone-top b { display: block; color: #fff; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.phone-top small { display: block; color: #8EDDB4; font-size: 12px; }
+.msgs { padding: 18px 14px 18px; display: flex; flex-direction: column; gap: 9px; }
+.msg { max-width: 86%; padding: 10px 13px; border-radius: 12px; font-size: 14px; line-height: 1.55; font-family: var(--df); }
+.msg.in  { background: rgba(255,255,255,.1); color: rgba(255,255,255,.94); border-bottom-left-radius: 3px; }
+.msg.out { background: var(--leaf); color: #fff; margin-left: auto; border-bottom-right-radius: 3px; }
+.mtime { font-size: 11px; color: rgba(255,255,255,.45); margin-top: -3px; }
+.mtime.r { text-align: right; }
+.auto {
+  align-self: center; margin-top: 6px; font-size: 12px; font-weight: 600; color: #8EDDB4;
+  border: 1px solid rgba(142,221,180,.4); padding: 5px 12px; border-radius: 999px;
+}
+
+/* ───────── Lead flow (a real sequence, so numbered) ───────── */
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: step; }
+.flow li { border-top: 2px solid var(--green); padding-top: 18px; counter-increment: step; }
+.flow li::before {
+  content: counter(step); display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%; margin-bottom: 14px;
+  background: var(--green); color: #fff; font-family: var(--df); font-weight: 700; font-size: 14px;
+}
+.flow h3 { font-family: var(--df); font-weight: 700; font-size: 19px; line-height: 1.3; margin-bottom: 8px; }
+.flow p { font-size: 15.5px; color: var(--muted); line-height: 1.6; }
+
+/* ───────── Quotations ───────── */
+.split { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.split .ticks { margin-top: 24px; }
+.amt { font-family: var(--df); font-weight: 700; font-size: 16px; text-align: right; white-space: nowrap; }
+.amt-stack > div + div { margin-top: 5px; text-align: right; }
+
+/* ───────── Business types ───────── */
+.fit { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.fit-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.fit-list li { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 500; line-height: 1.4; }
+.towns { margin-top: 24px; font-size: 15.5px; color: var(--muted); max-width: 30em; }
+
+/* ───────── FAQ ───────── */
+.faq { max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 20px 44px 20px 0; position: relative;
+  font-family: var(--df); font-weight: 600; font-size: clamp(17px, 1.7vw, 19px); line-height: 1.4;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; margin-top: -8px;
+  border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(45deg);
+  transition: transform .2s;
+}
+.faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.faq .ans { padding: 0 44px 22px 0; color: var(--muted); max-width: 40em; }
+.faq .ans a { color: var(--green); font-weight: 600; }
+
+/* ───────── Contact ───────── */
+.contact { background: var(--ink); color: #fff; padding-block: var(--section); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.contact h2 {
+  font-family: var(--df); font-weight: 700; font-size: clamp(26px, 3.1vw, 40px); line-height: 1.38;
+  margin-bottom: 16px; overflow-wrap: break-word;
+}
+.contact p { color: rgba(255,255,255,.8); max-width: 34em; }
+.contact-box { border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: clamp(22px, 3vw, 32px); }
+.contact-box h3 { font-family: var(--df); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.contact-box p { font-size: 15.5px; margin-bottom: 20px; }
+.contact-box .btn { width: 100%; }
+.contact-box .alt { margin: 16px 0 0; font-size: 14.5px; color: rgba(255,255,255,.7); overflow-wrap: anywhere; }
+.contact-box .alt a { color: #fff; font-weight: 600; }
+
+/* ───────── Footer ───────── */
+.site-footer { background: var(--ink-2); color: rgba(255,255,255,.66); padding-block: 56px 32px; }
+.foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 40px; }
+.foot-brand p { margin-top: 14px; font-size: 15px; max-width: 24em; line-height: 1.6; }
+.foot-col h4 { font-family: var(--df); font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+.foot-col li + li { margin-top: 4px; }
+.foot-col a { display: inline-block; padding: 5px 0; font-size: 15px; color: rgba(255,255,255,.7); text-decoration: none; overflow-wrap: anywhere; }
+.foot-col a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.foot-col p { font-size: 15px; line-height: 1.6; }
+.foot-bottom {
+  margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12);
+  display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; font-size: 14px; color: rgba(255,255,255,.5);
+}
+
+/* ───────── Tablet ───────── */
+@media (max-width: 1020px) {
+  .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 920px) {
+  .nav-links, .nav-end .btn { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .hero-grid, .role, .wa, .split, .fit, .contact-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(26px, 5.2vw, 42px); }
+  .phone { margin-inline: 0; }
+  .fit-list { max-width: 640px; }
+  .contact-box { max-width: 520px; }
+}
+
+/* ───────── Mobile ───────── */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .nav-row { height: 62px; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .tablist { max-width: none; }
+  .tab { font-size: 14px; padding: 8px 4px; }
+  .team li { grid-template-columns: 34px 1fr auto; gap: 11px; padding: 12px 14px; }
+  .board-head, .panel-top { padding-inline: 14px; }
+  .attn li { padding-inline: 14px; grid-template-columns: 1fr; gap: 4px; }
+  .attn .r { text-align: left; display: flex; gap: 8px; flex-wrap: wrap; }
+  .attn .r em { display: inline; }
+  .board-sub { padding-inline: 14px; }
+  .prow { padding-inline: 14px; }
+  .stat-head, .stat { padding-inline: 14px; font-size: 13px; grid-template-columns: 1.3fr repeat(3, .8fr); }
+  .flow { grid-template-columns: 1fr; gap: 0; }
+  .flow li { border-top: 0; border-left: 2px solid var(--green); padding: 0 0 28px 22px; margin-left: 14px; position: relative; }
+  .flow li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .flow li::before { position: absolute; left: -16px; top: 0; margin: 0; }
+  .fit-list { grid-template-columns: 1fr; }
+  .faq summary { padding-right: 36px; }
+  .faq .ans { padding-right: 0; }
+  .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+  .msg { font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+  .team li, .attn li { animation: none; }
+  * { transition: none !important; }
 }
-
-/* ── BRAND GREEN OVERRIDES ── */
-/* nav + hero + cta go dark-green; middle sections stay light */
-body::before { background: #0E4D3A; }
-
-nav {
-  background: #0E4D3A;
-  border-bottom: 1px solid rgba(255,255,255,.1);
-}
-.nav-mark { background: rgba(255,255,255,.15); }
-.nav-name { color: #fff; }
-.nav-links a { color: rgba(255,255,255,.6); }
-.nav-links a:hover { color: #fff; }
-.nav-cta { background: #2DB572; color: #fff; }
-.nav-cta:hover { background: #26A865; }
-.nav-toggle { color: rgba(255,255,255,.8); }
-.mnav-panel { background: #0E4D3A; border-left-color: rgba(255,255,255,.1); }
-.mnav-link { color: rgba(255,255,255,.75); }
-.mnav-link:hover { background: rgba(255,255,255,.08); }
-.mnav-cta { background: #2DB572; }
-
-.hero { background: #0E4D3A; padding-block: 88px 80px; }
-.hero-chip { background: rgba(255,255,255,.12); color: #7EDBA8; }
-.hero h1 { color: #fff; }
-.hero-sub { color: rgba(255,255,255,.65); }
-.btn-text { color: rgba(255,255,255,.75); }
-.btn-text:hover { border-color: rgba(255,255,255,.65); color: #fff; }
-.app-shell { box-shadow: 0 8px 48px rgba(0,0,0,.3); }
-
-.cta-section { background: #0E4D3A; }
-.cta-box h2 { color: #fff; }
-.cta-box p { color: rgba(255,255,255,.65); }
-.cta-note { color: rgba(255,255,255,.38); }
-.cta-actions .btn-primary { background: #2DB572; }
-.cta-actions .btn-primary:hover { background: #26A865; }
-.cta-actions .btn-text { color: rgba(255,255,255,.75); }
-.cta-actions .btn-text:hover { border-color: rgba(255,255,255,.65); color: #fff; }
 </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- NAV -->
-<nav>
-  <div class="wrap">
-    <div class="nav-row">
-      <a href="#" class="nav-logo">
-        <div class="nav-mark">OC</div>
-        <span class="nav-name">Ogera CRM</span>
-      </a>
+<!-- ───────── Navigation ───────── -->
+<header class="site-nav">
+  <div class="wrap nav-row">
+    <a href="#top" class="brand" aria-label="Ogera CRM, back to top">
+      <span class="brand-mark">OC</span>
+      <span class="brand-name">Ogera CRM</span>
+    </a>
+    <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="#product">Product</a></li>
+        <li><a href="#roles">Who it is for</a></li>
         <li><a href="#whatsapp">WhatsApp</a></li>
-        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">Questions</a></li>
       </ul>
-      <div style="display:flex;align-items:center;gap:10px">
-        <a href="#contact" class="nav-cta">Book a demo</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
-          <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
-            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
+    </nav>
+    <div class="nav-end">
+      <a href="#contact" class="btn btn-gold btn-sm">Book a demo</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </div>
-</nav>
+</header>
 
 <div class="mobile-nav" id="mobile-nav">
   <div class="mnav-backdrop" id="mnav-backdrop"></div>
   <div class="mnav-panel">
-    <a href="#product"  class="mnav-link">Product</a>
-    <a href="#whatsapp" class="mnav-link">WhatsApp</a>
-    <a href="#features" class="mnav-link">Features</a>
-    <a href="#contact"  class="mnav-cta">Book a demo</a>
+    <a href="#roles" class="mlink">Who it is for</a>
+    <a href="#whatsapp" class="mlink">WhatsApp</a>
+    <a href="#how" class="mlink">How it works</a>
+    <a href="#faq" class="mlink">Questions</a>
+    <div class="mnav-rule"></div>
+    <a href="privacy-policy/index.html" class="mlink small">Privacy Policy</a>
+    <a href="terms-and-conditions/index.html" class="mlink small">Terms and Conditions</a>
+    <a href="#contact" class="btn btn-gold">Book a free demo</a>
   </div>
 </div>
 
-<!-- HERO -->
+<main id="main">
+<span id="top"></span>
+
+<!-- ───────── Hero ───────── -->
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-inner">
-      <div>
-        <span class="hero-chip ml">കേരളത്തിലെ ബിസിനസ്സുകൾക്ക്</span>
-        <h1 class="ml">നിങ്ങളുടെ leads ആരുടെയോ WhatsApp-ൽ കുടുങ്ങിക്കിടക്കുകയാണ്.</h1>
-        <p class="hero-sub">Ogera CRM gives your sales team one place to track every enquiry, schedule follow-ups, send quotations, and close deals — without anything slipping through the cracks.</p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn-primary">Book a free demo</a>
-          <a href="#product" class="btn-text">See how it works</a>
-        </div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>നിങ്ങളുടെ leads ആരുടെയോ <span class="nb">WhatsApp-ൽ</span> കുടുങ്ങിക്കിടക്കുകയാണ്.</h1>
+      <p class="hero-sub">Ogera CRM is built for sales teams in Malappuram and Calicut. Every enquiry gets an owner, every follow-up gets a date, and you see the whole team's work on one screen.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-gold">Book a free demo</a>
+        <a href="#roles" class="btn btn-line">See what you get</a>
       </div>
-      <div>
-        <div class="app-shell">
-          <div class="app-topbar">
-            <span class="app-topbar-title">Leads — November 2026</span>
-            <div class="app-search">Search...</div>
-            <div class="app-add">+ Add lead</div>
-          </div>
-          <table class="app-table">
-            <thead>
-              <tr>
-                <th>Contact</th>
-                <th>Status</th>
-                <th>Follow-up</th>
-                <th>Owner</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><div class="app-name">Rajan Nair</div><div class="app-phone">+91 94470 ××××</div></td>
-                <td><span class="status-pill s-int">Interested</span></td>
-                <td><span class="fw-alert">Today — overdue</span></td>
-                <td style="font-size:11px;color:var(--text-s)">Arun K.</td>
-              </tr>
-              <tr>
-                <td><div class="app-name">Fathima Ibrahim</div><div class="app-phone">+91 98950 ××××</div></td>
-                <td><span class="status-pill s-new">New lead</span></td>
-                <td><span class="fw-ok">Not scheduled</span></td>
-                <td style="font-size:11px;color:var(--text-m)">—</td>
-              </tr>
-              <tr>
-                <td><div class="app-name">Suresh Menon</div><div class="app-phone">+91 90610 ××××</div></td>
-                <td><span class="status-pill s-neg">Negotiation</span></td>
-                <td><span class="fw-ok">Quotation sent</span></td>
-                <td style="font-size:11px;color:var(--text-s)">Muhammed P.</td>
-              </tr>
-              <tr>
-                <td><div class="app-name">Ibrahim P.</div><div class="app-phone">+91 94012 ××××</div></td>
-                <td><span class="status-pill s-won">Won</span></td>
-                <td><span class="fw-ok">Closed 14 Nov</span></td>
-                <td style="font-size:11px;color:var(--text-s)">Arun K.</td>
-              </tr>
-              <tr>
-                <td><div class="app-name">Priya Suresh</div><div class="app-phone">+91 94470 ××××</div></td>
-                <td><span class="status-pill s-fu">Follow up</span></td>
-                <td><span class="fw-alert">3 days ago</span></td>
-                <td style="font-size:11px;color:var(--text-m)">—</td>
-              </tr>
-            </tbody>
-          </table>
+      <p class="hero-note">Free 30-minute demo using your own leads and team. We can visit your office in Malappuram or Calicut, or set up remotely.</p>
+    </div>
+
+    <div class="board" aria-label="Example of the team dashboard">
+      <div class="board-head"><strong>Team follow-ups today</strong><span class="sample">Sample data</span></div>
+      <ul class="team">
+        <li style="--i:0"><span class="av">AK</span><div><b>Arun K.</b><small>5 follow-ups due</small></div><span class="tag tag-alert">1 overdue</span></li>
+        <li style="--i:1"><span class="av">MP</span><div><b>Muhammed P.</b><small>4 follow-ups due</small></div><span class="tag tag-ok">On track</span></li>
+        <li style="--i:2"><span class="av">SV</span><div><b>Shamna V.</b><small>6 follow-ups due</small></div><span class="tag tag-alert">2 overdue</span></li>
+        <li style="--i:3"><span class="av none">?</span><div><b>No owner yet</b><small>3 new WhatsApp enquiries</small></div><span class="tag tag-wait">Assign now</span></li>
+      </ul>
+      <div class="board-sub">Needs attention now</div>
+      <ul class="attn">
+        <li style="--i:4"><div><b>Rajan Nair</b><small>1000L tank enquiry on WhatsApp</small></div><div class="r"><span>Arun K.</span><em>Call was due 9:30 AM</em></div></li>
+        <li style="--i:5"><div><b>Suresh Menon</b><small>Quotation of ₹18,500, no reply</small></div><div class="r"><span>Muhammed P.</span><em>Sent 5 days ago</em></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="kasavu" aria-hidden="true"></div>
+
+<!-- ───────── Roles ───────── -->
+<section class="section" id="roles">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2">Everyone in sales needs something different from a CRM</h2>
+      <p class="lede">Pick your role to see what Ogera CRM does for you.</p>
+    </div>
+
+    <div class="tablist" role="tablist" aria-label="Choose your role">
+      <button class="tab" role="tab" id="tab-owner" aria-controls="panel-owner" aria-selected="true">Owners</button>
+      <button class="tab" role="tab" id="tab-manager" aria-controls="panel-manager" aria-selected="false" tabindex="-1">Sales managers</button>
+      <button class="tab" role="tab" id="tab-exec" aria-controls="panel-exec" aria-selected="false" tabindex="-1">Sales executives</button>
+    </div>
+
+    <!-- Owners -->
+    <div class="role" id="panel-owner" role="tabpanel" aria-labelledby="tab-owner">
+      <div class="role-copy">
+        <h3>See your whole sales operation without chasing anyone</h3>
+        <p>You should not have to ask three people what happened to yesterday's enquiries. Open the dashboard and see it.</p>
+        <ul class="ticks">
+          <li>Every call, visit, message and note is recorded against the lead</li>
+          <li>Customer details stay in your company account, not on a salesperson's phone</li>
+          <li>See which quotations are pending, accepted or ignored</li>
+          <li>Spot enquiries that nobody has answered</li>
+        </ul>
+      </div>
+      <div class="panel" aria-label="Example of weekly team activity">
+        <div class="panel-top">This week by salesperson <span class="sample">Sample data</span></div>
+        <div class="stat-head"><span>Name</span><span>Calls</span><span>Visits</span><span>Quotes</span></div>
+        <div class="stat"><b>Arun K.</b><span>24</span><span>6</span><span>5</span></div>
+        <div class="stat"><b>Muhammed P.</b><span>19</span><span>4</span><span>3</span></div>
+        <div class="stat"><b>Shamna V.</b><span>12</span><span>2</span><span>1</span></div>
+      </div>
+    </div>
+
+    <!-- Sales managers -->
+    <div class="role" id="panel-manager" role="tabpanel" aria-labelledby="tab-manager">
+      <div class="role-copy">
+        <h3>Make follow-ups happen without nagging</h3>
+        <p>Give every lead an owner and a date. When something slips, you see it the same day and can act on it.</p>
+        <ul class="ticks">
+          <li>Assign each new enquiry to a salesperson in one click</li>
+          <li>Every follow-up has a date, a time and a reminder</li>
+          <li>One list of overdue tasks across the whole team</li>
+          <li>Move leads to another person when someone is on leave</li>
+        </ul>
+      </div>
+      <div class="panel" aria-label="Example of overdue follow-ups">
+        <div class="panel-top">Overdue and unassigned <span class="sample">Sample data</span></div>
+        <div class="prow"><div><b>Rajan Nair</b><small>Arun K., interested in 1000L tank</small></div><div class="when late">Due 9:30 AM</div></div>
+        <div class="prow"><div><b>Basheer Mohammed</b><small>No owner, last contact 8 days ago</small></div><span class="mini">Assign</span></div>
+        <div class="prow"><div><b>Fathima Ibrahim</b><small>New website enquiry, no owner</small></div><span class="mini">Assign</span></div>
+        <div class="prow"><div><b>Suresh Menon</b><small>Muhammed P., quotation sent, no reply</small></div><div class="when late">5 days</div></div>
+      </div>
+    </div>
+
+    <!-- Sales executives -->
+    <div class="role" id="panel-exec" role="tabpanel" aria-labelledby="tab-exec">
+      <div class="role-copy">
+        <h3>Start the day knowing exactly who to call</h3>
+        <p>No scrolling through chats to remember who was waiting. Your follow-ups are listed in order, with the history one tap away.</p>
+        <ul class="ticks">
+          <li>A daily list of follow-ups, earliest first</li>
+          <li>Reply to WhatsApp enquiries from the CRM</li>
+          <li>Build a quotation from the product catalogue in minutes</li>
+          <li>Log a call or a site visit with a short note</li>
+        </ul>
+      </div>
+      <div class="panel" aria-label="Example of a salesperson's day">
+        <div class="panel-top">My follow-ups today <span class="sample">Sample data</span></div>
+        <div class="prow"><div><b>Rajan Nair</b><small>Call back about the tank quotation</small></div><div class="when late">9:30 AM</div></div>
+        <div class="prow"><div><b>Suresh Menon</b><small>Quotation follow-up</small></div><div class="when">2:00 PM</div></div>
+        <div class="prow"><div><b>Priya Suresh</b><small>First call to a new lead</small></div><div class="when">4:30 PM</div></div>
+        <div class="prow"><div><b>Naseema K.</b><small>Send the product catalogue</small></div><div class="when">5:00 PM</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── WhatsApp ───────── -->
+<section class="section tint" id="whatsapp">
+  <div class="wrap wa">
+    <div>
+      <h2 class="h2">Your customers message you on WhatsApp. Keep it that way.</h2>
+      <p class="lede">Customers do not need to learn anything new. Ogera CRM captures each message as a lead, and your business number replies at 2 AM while the team sleeps.</p>
+      <ul class="ticks">
+        <li>A new WhatsApp enquiry becomes a lead automatically, with no typing</li>
+        <li>Auto-replies answer price, availability and opening hours at any hour</li>
+        <li>Your team replies from the CRM, so the conversation stays with the company</li>
+        <li>Send quotation confirmations and delivery updates from your business number</li>
+      </ul>
+    </div>
+    <div class="phone" aria-label="Example WhatsApp conversation">
+      <div class="phone-screen">
+        <div class="phone-top">
+          <div class="phone-av">OC</div>
+          <div><b>Ogera CRM Business</b><small>Online</small></div>
+        </div>
+        <div class="msgs">
+          <div class="msg in">ഹലോ, 1000 ലിറ്റർ SS ടാങ്കിന്റെ വില എന്താണ്? Available ആണോ?</div>
+          <div class="mtime">Rajan Nair, 10:14 PM</div>
+          <div class="msg out">ഹലോ Rajan! ഞങ്ങളുടെ 1000L SS304 ടാങ്ക് ₹18,500. 5 വർഷം warranty, Malappuram-ൽ free delivery ഉണ്ട്. Quotation വേണോ?</div>
+          <div class="mtime r">10:14 PM, delivered</div>
+          <div class="msg in">അതെ, Calicut-ലേക്ക് delivery.</div>
+          <div class="msg out">ഞങ്ങളുടെ team നാളെ രാവിലെ call ചെയ്ത് address confirm ചെയ്ത് WhatsApp-ൽ quotation അയക്കും.</div>
+          <div class="mtime r">10:17 PM, delivered</div>
+          <div class="auto">Auto-replied in 2 seconds</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PAIN -->
-<section class="pain-section">
+<!-- ───────── How a lead moves ───────── -->
+<section class="section" id="how">
   <div class="wrap">
-    <h2 class="pain-heading ml">വളരുന്ന ഓരോ Kerala ബിസിനസ്സും ഈ ഒരേ പ്രശ്നത്തിൽ തട്ടും.</h2>
-    <div class="pain-grid">
-      <div class="pain-item">
-        <div class="pain-label ml">ലീഡ് തണുത്തു</div>
-        <h3>Leads go cold because nobody called back</h3>
-        <p>You got an enquiry at 9pm. By morning it was buried under 40 other messages. The customer waited two days, then bought from someone else.</p>
+    <div class="sec-head">
+      <h2 class="h2">How an enquiry becomes a sale</h2>
+      <p class="lede">The same five steps for every lead, so nothing depends on one person's memory.</p>
+    </div>
+    <ol class="flow">
+      <li>
+        <h3>Enquiry arrives</h3>
+        <p>From WhatsApp, a phone call, your website or a walk-in. It becomes a lead.</p>
+      </li>
+      <li>
+        <h3>Lead gets an owner</h3>
+        <p>One named salesperson is responsible. Nobody assumes someone else replied.</p>
+      </li>
+      <li>
+        <h3>Follow-up is booked</h3>
+        <p>A date and time go on the calendar, and a reminder reaches the owner.</p>
+      </li>
+      <li>
+        <h3>Quotation goes out</h3>
+        <p>Built from your catalogue, sent on WhatsApp, and tracked until the customer answers.</p>
+      </li>
+      <li>
+        <h3>Deal is closed</h3>
+        <p>Accepted quotations become sales. Cold leads are marked so the list stays useful.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────── Quotations ───────── -->
+<section class="section tint">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2">Quotations that look professional and never get lost</h2>
+      <p class="lede">Stop sending photos of Word documents from personal phones. Send a proper quotation and know what happened to it.</p>
+      <ul class="ticks">
+        <li>Pick products from your catalogue and prices fill in</li>
+        <li>Create a PDF with your own letterhead</li>
+        <li>Send on WhatsApp or share a link, and see its status</li>
+        <li>Turn an accepted quotation into a sale with one click</li>
+      </ul>
+    </div>
+    <div class="panel" aria-label="Example list of quotations">
+      <div class="panel-top">Quotations <span class="sample">Sample data</span></div>
+      <div class="prow">
+        <div><b>Suresh Menon</b><small>1000L SS304 tank, sent 16 Nov</small></div>
+        <div class="amt-stack"><div class="amt">₹18,500</div><div><span class="tag tag-wait">Awaiting reply</span></div></div>
       </div>
-      <div class="pain-item">
-        <div class="pain-label ml">ടീമിന്റെ track ഇല്ല</div>
-        <h3>You have no idea what your team did today</h3>
-        <p>Your best salesperson is busy. But busy doing what? Which leads did they call? Which visits happened? The only record is in their head.</p>
+      <div class="prow">
+        <div><b>Ibrahim P.</b><small>500L and 1000L combo, sent 14 Nov</small></div>
+        <div class="amt-stack"><div class="amt">₹42,000</div><div><span class="tag tag-ok">Accepted</span></div></div>
       </div>
-      <div class="pain-item">
-        <div class="pain-label ml">ക്വൊട്ടേഷൻ WhatsApp ഫോട്ടോ ആയി</div>
-        <h3>Quotations sent as photos on personal phones</h3>
-        <p>A photo of a Word document, sent from someone's personal WhatsApp. No follow-up, no version history, no way to know if the customer even opened it.</p>
+      <div class="prow">
+        <div><b>Naseema K.</b><small>500L industrial tank</small></div>
+        <div class="amt-stack"><div class="amt">₹11,200</div><div><span class="tag tag-mute">Draft</span></div></div>
+      </div>
+      <div class="prow">
+        <div><b>Rajan Nair</b><small>1000L SS304 tank, not sent yet</small></div>
+        <div class="amt-stack"><div class="amt">&nbsp;</div><div><span class="tag tag-alert">Send today</span></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRODUCT -->
-<section class="product-section" id="product">
+<!-- ───────── Business types ───────── -->
+<section class="section">
+  <div class="wrap fit">
+    <div>
+      <h2 class="h2">If customers enquire before they buy, it fits</h2>
+      <p class="lede">Ogera CRM suits any business that wins customers through enquiries, calls and follow-ups.</p>
+      <p class="towns">Serving Malappuram, Calicut and nearby towns such as Manjeri, Tirur, Kondotty, Perinthalmanna and Feroke.</p>
+    </div>
+    <ul class="fit-list">
+      <li>Dealers and distributors</li>
+      <li>Building materials and hardware</li>
+      <li>Water tanks and plumbing</li>
+      <li>Real estate and interiors</li>
+      <li>Solar and electrical contractors</li>
+      <li>Vehicle and two-wheeler showrooms</li>
+      <li>Schools, colleges and coaching centres</li>
+      <li>Hospitals, clinics and diagnostics</li>
+      <li>Travel and Gulf-service agencies</li>
+      <li>Furniture and home appliances</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───────── FAQ ───────── -->
+<section class="section tint" id="faq">
   <div class="wrap">
-    <span class="section-eyebrow">The product</span>
-    <h2 class="section-h2">One place for your whole sales operation</h2>
-    <p class="section-sub">Every lead, every conversation, every follow-up and quotation — your team works from one screen, and you can see all of it.</p>
-    <div class="product-frame">
-      <div class="product-topbar">
-        <div class="product-topbar-logo">
-          <div class="product-topbar-mark">OC</div>
-          <span class="product-topbar-name">Ogera CRM</span>
-        </div>
-        <div class="product-nav">
-          <span class="product-nav-item active">Contacts</span>
-          <span class="product-nav-item">Follow-ups</span>
-          <span class="product-nav-item">Quotations</span>
-          <span class="product-nav-item">WhatsApp</span>
-          <span class="product-nav-item">Field Map</span>
-        </div>
-      </div>
-      <div class="product-body">
-        <div class="product-sidebar">
-          <div class="ps-icon active">
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2"/></svg>
-          </div>
-          <div class="ps-icon">
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
-          </div>
-          <div class="ps-icon">
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/></svg>
-          </div>
-          <div class="ps-icon">
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/></svg>
-          </div>
-          <div class="ps-icon">
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/></svg>
-          </div>
-        </div>
-        <div class="product-main">
-          <div class="product-main-header">
-            <span class="product-main-title">All Contacts — 148 leads</span>
-            <div class="product-main-actions">
-              <span class="prod-btn">Filter</span>
-              <span class="prod-btn">Export</span>
-              <span class="prod-btn-primary">+ Add lead</span>
-            </div>
-          </div>
-          <div style="overflow-x:auto">
-            <table class="product-table">
-              <thead>
-                <tr>
-                  <th>Name &amp; contact</th>
-                  <th>Source</th>
-                  <th>Status</th>
-                  <th>Follow-up</th>
-                  <th>Quotation</th>
-                  <th>Owner</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><div class="pt-name">Rajan Nair</div><div class="pt-sub">+91 94470 ×××× · Malappuram</div></td>
-                  <td><span class="status-pill s-new" style="font-size:9px">WhatsApp</span></td>
-                  <td><span class="status-pill s-int">Interested</span></td>
-                  <td><span class="pt-fw">Today — overdue</span></td>
-                  <td><span class="pt-ok">Not sent yet</span></td>
-                  <td><span class="pt-ok">Arun K.</span></td>
-                </tr>
-                <tr>
-                  <td><div class="pt-name">Fathima Ibrahim</div><div class="pt-sub">+91 98950 ×××× · Calicut</div></td>
-                  <td><span class="status-pill s-new" style="font-size:9px;background:#EAF8EF;color:#0A5533">Website</span></td>
-                  <td><span class="status-pill s-new">New lead</span></td>
-                  <td><span class="pt-ok">—</span></td>
-                  <td><span class="pt-ok">—</span></td>
-                  <td><span class="pt-ok">—</span></td>
-                </tr>
-                <tr>
-                  <td><div class="pt-name">Suresh Menon</div><div class="pt-sub">+91 90610 ×××× · Tirur</div></td>
-                  <td><span class="status-pill" style="font-size:9px;background:#EEF4FF;color:#1D5BBF">Referral</span></td>
-                  <td><span class="status-pill s-neg">Negotiation</span></td>
-                  <td><span class="pt-ok">Quotation sent</span></td>
-                  <td><span class="status-pill" style="font-size:9px;background:#FFF6E0;color:#966100">Sent · Pending</span></td>
-                  <td><span class="pt-ok">Muhammed P.</span></td>
-                </tr>
-                <tr>
-                  <td><div class="pt-name">Ibrahim P.</div><div class="pt-sub">+91 94012 ×××× · Manjeri</div></td>
-                  <td><span class="status-pill s-new" style="font-size:9px">WhatsApp</span></td>
-                  <td><span class="status-pill s-won">Won</span></td>
-                  <td><span class="pt-ok">Closed 14 Nov</span></td>
-                  <td><span class="status-pill" style="font-size:9px;background:#EAF8EF;color:#0A5533">Accepted · ₹42,000</span></td>
-                  <td><span class="pt-ok">Arun K.</span></td>
-                </tr>
-                <tr>
-                  <td><div class="pt-name">Basheer Mohammed</div><div class="pt-sub">+91 90012 ×××× · Kondotty</div></td>
-                  <td><span class="status-pill" style="font-size:9px;background:var(--page);color:var(--text-m)">Call</span></td>
-                  <td><span class="status-pill s-cold">Cold</span></td>
-                  <td><span class="pt-fw">8 days ago</span></td>
-                  <td><span class="pt-ok">—</span></td>
-                  <td><span class="pt-ok">—</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+    <div class="sec-head">
+      <h2 class="h2">Questions owners and managers ask us</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do our customers have to change how they contact us?</summary>
+        <div class="ans">No. They keep messaging your WhatsApp number. Ogera CRM turns each enquiry into a lead, and your team replies from the CRM.</div>
+      </details>
+      <details>
+        <summary>What happens to our customer list if a salesperson leaves?</summary>
+        <div class="ans">Leads, notes and conversations belong to your company account, not to anyone's phone. You can move their leads to another person.</div>
+      </details>
+      <details>
+        <summary>Can we use the WhatsApp number we already have?</summary>
+        <div class="ans">Ogera CRM connects through Meta's official WhatsApp Business platform. In the demo we check your current number and tell you exactly what is needed to connect it.</div>
+      </details>
+      <details>
+        <summary>Where is our data stored, and who owns it?</summary>
+        <div class="ans">It is stored on secured servers in India. You own your business and customer data, and you can download it from account settings. Read the full details in our <a href="privacy-policy/index.html">Privacy Policy</a> and <a href="terms-and-conditions/index.html">Terms and Conditions</a>.</div>
+      </details>
+      <details>
+        <summary>Who sets it up, and can you come to our office?</summary>
+        <div class="ans">We set it up with you: adding your team, loading your product catalogue and connecting WhatsApp. We can visit your office in Malappuram or Calicut, or do everything remotely.</div>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <div class="ans">Pricing depends on your team size and setup. We go through it in the demo, so you decide with real numbers.</div>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- WHATSAPP -->
-<section class="wa-section" id="whatsapp">
-  <div class="wrap">
-    <div class="wa-inner">
-      <div>
-        <span class="section-eyebrow wa-eyebrow">WhatsApp integration</span>
-        <h2 class="wa-h2">Your customers message you on WhatsApp. That is not changing.</h2>
-        <p class="wa-sub">What changes with Ogera CRM is that every message is captured, every conversation is tracked, and your business number auto-replies at 2am while your team sleeps.</p>
-        <div class="wa-points">
-          <div class="wa-point">
-            <div class="wa-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#157A50" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-            Every new WhatsApp enquiry creates a lead automatically — no manual entry
-          </div>
-          <div class="wa-point">
-            <div class="wa-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#157A50" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-            Auto-replies answer pricing questions, product details, and opening hours around the clock
-          </div>
-          <div class="wa-point">
-            <div class="wa-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#157A50" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-            Your team responds from the CRM — not from personal phones
-          </div>
-          <div class="wa-point">
-            <div class="wa-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#157A50" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-            Send quotation confirmations and delivery updates directly from your business number
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="wa-phone">
-          <div class="wa-phone-topbar">
-            <div class="wa-avatar">OC</div>
-            <div>
-              <div class="wa-contact-name">Ogera CRM Business</div>
-              <div class="wa-status">Online</div>
-            </div>
-          </div>
-          <div class="wa-msgs">
-            <div class="wa-msg in ml">ഹലോ, 1000 ലിറ്റർ SS ടാങ്കിന്റെ വില എന്താണ്? Available ആണോ?</div>
-            <div class="wa-time" style="text-align:left">Rajan Nair · 10:14 PM</div>
-            <div class="wa-msg out ml">ഹലോ Rajan! ഞങ്ങളുടെ 1000L SS304 ടാങ്ക് ₹18,500. 5 വർഷം warranty, Malappuram-ൽ free delivery ഉണ്ട്. Quotation വേണോ?</div>
-            <div class="wa-time">10:14 PM · delivered</div>
-            <div class="wa-msg in ml">അതെ, Calicut-ലേക്ക് delivery.</div>
-            <div class="wa-msg out ml">ഞങ്ങളുടെ team നാളെ രാവിലെ call ചെയ്ത് address confirm ചെയ്ത് WhatsApp-ൽ quotation അയക്കും.</div>
-            <div class="wa-time">10:17 PM · delivered</div>
-            <div class="wa-auto-tag">
-              <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-              Auto-replied · 2 seconds
-            </div>
-          </div>
-        </div>
-      </div>
+<!-- ───────── Contact ───────── -->
+<div class="kasavu" aria-hidden="true"></div>
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>നിങ്ങളുടെ ബിസിനസ്സിന് Ogera CRM ശരിയാണോ എന്ന് ഒരുമിച്ച് നോക്കാം.</h2>
+      <p>We show the product using your own leads, your team size and the way you work today. No sales pitch, and no obligation.</p>
+    </div>
+    <div class="contact-box">
+      <h3>Book a free 30-minute demo</h3>
+      <p>Tell us your business and your town. We will reply and agree a time.</p>
+      <a class="btn btn-gold" href="mailto:ogeracalicut@gmail.com?subject=Ogera%20CRM%20demo%20request">Email us to book</a>
+      <!-- Add a WhatsApp button here once the business number is confirmed:
+           <a class="btn btn-line" href="https://wa.me/91XXXXXXXXXX">Message us on WhatsApp</a> -->
+      <p class="alt">Or write to <a href="mailto:ogeracalicut@gmail.com">ogeracalicut@gmail.com</a></p>
     </div>
   </div>
 </section>
+</main>
 
-<!-- FEATURES -->
-<section class="features-section" id="features">
+<!-- ───────── Footer ───────── -->
+<footer class="site-footer">
   <div class="wrap">
-    <div class="feature-pair">
-      <div class="feat-copy">
-        <h3>Follow-ups that actually happen</h3>
-        <p>Your team schedules follow-ups against each lead. The CRM reminds them when it is due. Managers see which leads are overdue and who has not called back.</p>
-        <div class="feat-list">
-          <div class="feat-item"><div class="feat-dot"></div><span>Set a follow-up date and time against any lead</span></div>
-          <div class="feat-item"><div class="feat-dot"></div><span>Reminders sent to the assigned salesperson</span></div>
-          <div class="feat-item"><div class="feat-dot"></div><span>Managers see every overdue task on the dashboard</span></div>
-          <div class="feat-item"><div class="feat-dot"></div><span>Full activity log: calls, visits, messages, notes</span></div>
-        </div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="brand-mark">OC</span><span class="brand-name">Ogera CRM</span></a>
+        <p>Sales CRM for businesses across Malabar, built in Malappuram.</p>
       </div>
-      <div class="feat-visual">
-        <div class="feat-visual-topbar">Today's follow-ups</div>
-        <div class="feat-visual-body">
-          <div class="fu-row">
-            <div class="fu-dot" style="background:#B44E00;margin-top:4px;flex-shrink:0"></div>
-            <div style="min-width:0;flex:1">
-              <div class="fu-name">Rajan Nair</div>
-              <div class="fu-note">Interested — Tank enquiry · Call back</div>
-            </div>
-            <div class="fu-time" style="color:#B44E00">Overdue</div>
-          </div>
-          <div class="fu-row">
-            <div class="fu-dot" style="background:#0E7A4F;margin-top:4px;flex-shrink:0"></div>
-            <div style="min-width:0;flex:1">
-              <div class="fu-name">Suresh Menon</div>
-              <div class="fu-note">Negotiation — Quotation follow-up</div>
-            </div>
-            <div class="fu-time" style="color:var(--text-s)">2:00 PM</div>
-          </div>
-          <div class="fu-row">
-            <div class="fu-dot" style="background:#1565D8;margin-top:4px;flex-shrink:0"></div>
-            <div style="min-width:0;flex:1">
-              <div class="fu-name">Priya Suresh</div>
-              <div class="fu-note">New lead — First call scheduled</div>
-            </div>
-            <div class="fu-time" style="color:var(--text-s)">4:30 PM</div>
-          </div>
-          <div class="fu-row">
-            <div class="fu-dot" style="background:var(--border);margin-top:4px;flex-shrink:0"></div>
-            <div style="min-width:0;flex:1">
-              <div class="fu-name">Naseema K.</div>
-              <div class="fu-note">Interested — Send product catalogue</div>
-            </div>
-            <div class="fu-time" style="color:var(--text-s)">5:00 PM</div>
-          </div>
-        </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#roles">Who it is for</a></li>
+          <li><a href="#whatsapp">WhatsApp</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy/index.html">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions/index.html">Terms and Conditions</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <p><a href="mailto:ogeracalicut@gmail.com">ogeracalicut@gmail.com</a></p>
+        <p>Ogera Ventures Private Limited<br>Malappuram, Kerala, India</p>
       </div>
     </div>
-
-    <div class="feature-pair flip">
-      <div class="feat-visual">
-        <div class="feat-visual-topbar">Quotations</div>
-        <div class="feat-visual-body">
-          <div class="quot-row">
-            <div><div class="quot-name">Suresh Menon</div><div class="quot-sub">1000L SS304 Tank · Sent 16 Nov</div></div>
-            <div style="text-align:right">
-              <div class="quot-amt">₹18,500</div>
-              <div style="margin-top:3px"><span class="status-pill" style="font-size:9px;background:#FFF6E0;color:#966100">Awaiting reply</span></div>
-            </div>
-          </div>
-          <div class="quot-row">
-            <div><div class="quot-name">Ibrahim P.</div><div class="quot-sub">500L + 1000L Combo · Sent 14 Nov</div></div>
-            <div style="text-align:right">
-              <div class="quot-amt">₹42,000</div>
-              <div style="margin-top:3px"><span class="status-pill s-won" style="font-size:9px">Accepted</span></div>
-            </div>
-          </div>
-          <div class="quot-row">
-            <div><div class="quot-name">Naseema K.</div><div class="quot-sub">500L Industrial Tank · Draft</div></div>
-            <div style="text-align:right">
-              <div class="quot-amt" style="color:var(--text-m)">₹11,200</div>
-              <div style="margin-top:3px"><span class="status-pill s-cold" style="font-size:9px">Draft</span></div>
-            </div>
-          </div>
-          <div class="quot-row">
-            <div><div class="quot-name">Rajan Nair</div><div class="quot-sub">1000L SS304 Tank · Not sent</div></div>
-            <div style="text-align:right">
-              <div class="quot-amt" style="color:var(--text-m)">—</div>
-              <div style="margin-top:3px"><span class="status-pill" style="font-size:9px;background:#FEF0E8;color:#B44E00">Overdue</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="feat-copy">
-        <h3>Professional quotations in two minutes</h3>
-        <p>Build a quotation from your product catalogue, preview it, and send it directly to the customer's WhatsApp. Every quotation is tracked — sent, opened, accepted, or ignored.</p>
-        <div class="feat-list">
-          <div class="feat-item"><div class="feat-dot"></div><span>Select products from your catalogue — pricing auto-fills</span></div>
-          <div class="feat-item"><div class="feat-dot"></div><span>Generate a PDF with your business letterhead</span></div>
-          <div class="feat-item"><div class="feat-dot"></div><span>Send on WhatsApp or share a link — tracked automatically</span></div>
-          <div class="feat-item"><div class="feat-dot"></div><span>Convert an accepted quotation to a sale with one click</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section" id="contact">
-  <div class="wrap">
-    <div class="cta-box">
-      <h2 class="ml">നിങ്ങളുടെ ബിസിനസ്സിന് Ogera CRM ശരിയാണോ എന്ന് ഒരുമിച്ച് നോക്കാം.</h2>
-      <p>Book a free 30-minute demo. We will show you the product against your specific business — the leads, the team size, the way you currently work. No sales pitch.</p>
-      <div class="cta-actions">
-        <a href="#" class="btn-primary ml">സൗജന്യ Demo ബുക്ക് ചെയ്യൂ</a>
-        <a href="#" class="btn-text ml">WhatsApp-ൽ സംസാരിക്കാം</a>
-      </div>
-      <p class="cta-note">Available for businesses in Malappuram, Calicut, Kasaragod and surrounding areas. Remote setup also available.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-logo">
-          <div class="footer-mark">OC</div>
-          <span class="footer-name">Ogera CRM</span>
-        </div>
-        <p class="footer-tagline">Built for small and medium businesses across Kerala.</p>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h5>Product</h5>
-          <ul>
-            <li><a href="#product">How it works</a></li>
-            <li><a href="#whatsapp">WhatsApp</a></li>
-            <li><a href="#features">Features</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Company</h5>
-          <ul>
-            <li><a href="#">About Ogera Ventures</a></li>
-            <li><a href="/privacy-policy">Privacy Policy</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">© 2026 Ogera Ventures Private Limited</span>
-      <span class="footer-copy">Malappuram, Kerala, India</span>
+    <div class="foot-bottom">
+      <span>© 2026 Ogera Ventures Private Limited</span>
+      <span>Serving Malappuram and Calicut</span>
     </div>
   </div>
 </footer>
 
 <script>
-(function() {
-  var t = document.getElementById('nav-toggle');
-  var m = document.getElementById('mobile-nav');
-  var b = document.getElementById('mnav-backdrop');
-  function open() { m.classList.add('open'); t.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
-  function close() { m.classList.remove('open'); t.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
-  t.addEventListener('click', function() { m.classList.contains('open') ? close() : open(); });
-  b.addEventListener('click', close);
-  m.querySelectorAll('.mnav-link,.mnav-cta').forEach(function(l){ l.addEventListener('click', close); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
-})();
+(function () {
+  /* Mobile menu */
+  var toggle = document.getElementById('nav-toggle');
+  var menu = document.getElementById('mobile-nav');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  toggle.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  document.getElementById('mnav-backdrop').addEventListener('click', function () { setMenu(false); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
+  /* Role tabs (all roles stay visible if JavaScript is off) */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft')  n = tabs[(i + tabs.length - 1) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End')  n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n, true); }
+    });
+  });
+  if (tabs.length) select(tabs[0], false);
+})();
 </script>
+</body>
+</html>
